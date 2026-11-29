@@ -13,7 +13,7 @@ Repository ini **tidak** menyertakan file dataset mentah karena ukurannya melebi
 - **Ukuran File:** `410.450.731` bytes (`410,45 MB` desimal / `391,44 MiB` biner)
 - **Cakupan Periode:** `2024-02-03` s.d. `2026-02-02`
 - **Sifat Data:** Dataset benchmark **sintetis** untuk keperluan analisis akademis.
-- **Lisensi:** Belum dicantumkan di sini — harap periksa halaman dataset Kaggle resmi sebelum penggunaan atau publikasi turunan.
+- **Lisensi:** Apache 2.0
 
 ## Cara Mengunduh dan Menyiapkan
 
