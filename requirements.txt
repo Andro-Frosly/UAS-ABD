@@ -1,0 +1,10 @@
+# Dependensi Python lokal untuk profiling, dashboard, notebook, Kafka producer, dan unit tests
+# Catatan: Di dalam container Spark (spark:3.5.9-python3), PySpark 3.5.9 sudah terpasang.
+pandas>=2.0.0
+matplotlib>=3.7.0
+streamlit>=1.32.0
+pyspark>=3.5.0
+jupyter>=1.0.0
+nbconvert>=7.0.0
+# Opsional (tidak wajib; dashboard dapat membaca cqlsh via Docker jika driver tidak terpasang):
+# cassandra-driver>=3.29.0

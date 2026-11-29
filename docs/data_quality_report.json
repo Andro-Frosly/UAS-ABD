@@ -1,0 +1,665 @@
+{
+  "generated_at": "2026-11-29T22:32:21",
+  "dataset_path": "data/ecommerce_dataset_+1m.csv",
+  "dataset_nature": "Synthetic benchmark dataset (Kaggle Global E-Commerce Dataset +1M Records 2024-2026)",
+  "volume": {
+    "raw_row_count": 1000123,
+    "raw_file_size_bytes": 410450731,
+    "raw_file_size_mb_decimal": 410.45,
+    "raw_file_size_mib_binary": 391.44,
+    "column_count": 62,
+    "malformed_rows": 0,
+    "meets_1m_rows_requirement": true
+  },
+  "date_coverage": {
+    "min_order_date": "2024-02-03 04:31:57.621140",
+    "max_order_date": "2026-02-02 16:03:01.727725",
+    "invalid_dates": 0,
+    "total_calendar_months": 25,
+    "partial_months": {
+      "2024-02": {
+        "active_days": 27,
+        "min_day": "2024-02-03",
+        "max_day": "2024-02-29"
+      },
+      "2026-02": {
+        "active_days": 2,
+        "min_day": "2026-02-01",
+        "max_day": "2026-02-02"
+      }
+    }
+  },
+  "duplicates_and_grain": {
+    "full_row_duplicates": 0,
+    "distinct_order_ids": 991930,
+    "repeated_order_ids_count": 8140,
+    "excess_rows_from_repeated_order_ids": 8193,
+    "grain_assessment": "Setiap baris merepresentasikan catatan transaksi sintetis independen. 8.140 order_id yang berulang (8.193 excess rows) memiliki tanggal, customer_id, dan product_id berbeda (birthday-paradox collision dari 5-char ID acak), sehingga tidak boleh di-drop dengan dropDuplicates(['order_id'])."
+  },
+  "missing_values": {
+    "return_reason": 900244,
+    "customer_feedback": 199617,
+    "coupon_code": 500083
+  },
+  "invalid_numeric_values": {},
+  "financial_integrity": {
+    "non_positive_total_price_rows": 0,
+    "negative_profit_rows": 0,
+    "non_positive_quantity_rows": 0,
+    "price_formula_mismatches": 0,
+    "profit_formula_mismatches": 0
+  },
+  "distributions": {
+    "category": {
+      "Clothing": 199544,
+      "Electronics": 200019,
+      "Health": 199574,
+      "Home": 200589,
+      "Sports": 200397
+    },
+    "country": {
+      "Australia": 99774,
+      "Belgium": 100357,
+      "Canada": 100023,
+      "France": 100147,
+      "Germany": 99666,
+      "Italy": 99761,
+      "Netherlands": 100548,
+      "Spain": 100041,
+      "United Kingdom": 100064,
+      "United States": 99742
+    },
+    "order_status": {
+      "Cancelled": 50163,
+      "Completed": 700232,
+      "Pending": 99748,
+      "Processing": 50101,
+      "Returned": 99879
+    },
+    "payment_status": {
+      "Failed": 49972,
+      "Paid": 900146,
+      "Pending": 50005
+    },
+    "return_reason": {
+      "Better Price Elsewhere": 19994,
+      "Changed Mind": 19993,
+      "Defective Product": 20024,
+      "Not As Described": 19807,
+      "Wrong Item": 20061
+    },
+    "customer_feedback_unique_templates": 8
+  },
+  "pii_assessment": {
+    "direct_customer_identifiers_removed_in_clean": [
+      "customer_id",
+      "customer_name"
+    ],
+    "free_text_columns_checked": [
+      "customer_feedback",
+      "return_reason"
+    ],
+    "free_text_contains_pii": false,
+    "note": "customer_feedback hanya terdiri atas 8 frasa template sintetis; return_reason hanya 5 kategori standar."
+  },
+  "schema_columns": [
+    {
+      "index": 0,
+      "name": "order_id",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "ORD-XAJI0",
+      "description": "Identifier pesanan alfanumerik (terdapat tabrakan acak pada 8.140 ID)"
+    },
+    {
+      "index": 1,
+      "name": "order_date",
+      "expected_type": "timestamp",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "2024-10-14 11:20:05.496679",
+      "description": "Waktu transaksi presisi mikrodetik (YYYY-MM-DD HH:MM:SS.ffffff)"
+    },
+    {
+      "index": 2,
+      "name": "order_year",
+      "expected_type": "int",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "2024",
+      "description": "Tahun transaksi (2024–2026)"
+    },
+    {
+      "index": 3,
+      "name": "order_month",
+      "expected_type": "int",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "10",
+      "description": "Bulan transaksi (1–12)"
+    },
+    {
+      "index": 4,
+      "name": "order_day",
+      "expected_type": "int",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "14",
+      "description": "Hari dalam bulan (1–31)"
+    },
+    {
+      "index": 5,
+      "name": "order_hour",
+      "expected_type": "int",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "11",
+      "description": "Jam transaksi (0–23)"
+    },
+    {
+      "index": 6,
+      "name": "order_minute",
+      "expected_type": "int",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "20",
+      "description": "Menit transaksi (0–59)"
+    },
+    {
+      "index": 7,
+      "name": "order_second",
+      "expected_type": "int",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "5",
+      "description": "Detik transaksi (0–59)"
+    },
+    {
+      "index": 8,
+      "name": "is_weekend",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "No",
+      "description": "Indikator akhir pekan (Yes/No)"
+    },
+    {
+      "index": 9,
+      "name": "order_status",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "Completed",
+      "description": "Status pesanan (Completed, Returned, Pending, Cancelled, Processing)"
+    },
+    {
+      "index": 10,
+      "name": "return_reason",
+      "expected_type": "string",
+      "null_count": 900244,
+      "pii_sensitive": false,
+      "sample_value": "Not As Described",
+      "description": "Alasan retur (hanya terisi pada status Returned; 5 kategori)"
+    },
+    {
+      "index": 11,
+      "name": "customer_id",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": true,
+      "sample_value": "[REDACTED_PII]",
+      "description": "Identifier pelanggan (PII - dihapus pada lapisan clean/output)"
+    },
+    {
+      "index": 12,
+      "name": "customer_name",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": true,
+      "sample_value": "[REDACTED_PII]",
+      "description": "Nama pelanggan sintetis (PII - dihapus pada lapisan clean/output)"
+    },
+    {
+      "index": 13,
+      "name": "gender",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "Male",
+      "description": "Jenis kelamin pelanggan (Male/Female/dll)"
+    },
+    {
+      "index": 14,
+      "name": "age",
+      "expected_type": "int",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "53",
+      "description": "Usia pelanggan"
+    },
+    {
+      "index": 15,
+      "name": "customer_segment",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "Regular",
+      "description": "Segmen pelanggan (Regular, VIP, dll)"
+    },
+    {
+      "index": 16,
+      "name": "country",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "Netherlands",
+      "description": "Negara asal pelanggan (10 negara)"
+    },
+    {
+      "index": 17,
+      "name": "city",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "Utrecht",
+      "description": "Kota asal pelanggan"
+    },
+    {
+      "index": 18,
+      "name": "customer_loyalty_score",
+      "expected_type": "double",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "22.0",
+      "description": "Skor loyalitas pelanggan"
+    },
+    {
+      "index": 19,
+      "name": "total_orders_by_customer",
+      "expected_type": "int",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "38",
+      "description": "Jumlah kumulatif pesanan pelanggan"
+    },
+    {
+      "index": 20,
+      "name": "account_creation_date",
+      "expected_type": "date",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "2022-04-23",
+      "description": "Tanggal pembuatan akun pelanggan"
+    },
+    {
+      "index": 21,
+      "name": "product_id",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "PRD-1FPK",
+      "description": "Identifier produk"
+    },
+    {
+      "index": 22,
+      "name": "product_name",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "Coffee Maker Automatic",
+      "description": "Nama produk"
+    },
+    {
+      "index": 23,
+      "name": "category",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "Home",
+      "description": "Kategori utama produk (5 kategori)"
+    },
+    {
+      "index": 24,
+      "name": "sub_category",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "Kitchen",
+      "description": "Sub-kategori produk"
+    },
+    {
+      "index": 25,
+      "name": "brand",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "Nike",
+      "description": "Merek produk"
+    },
+    {
+      "index": 26,
+      "name": "product_rating_avg",
+      "expected_type": "double",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "3.2",
+      "description": "Rata-rata rating produk"
+    },
+    {
+      "index": 27,
+      "name": "product_reviews_count",
+      "expected_type": "int",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "3112",
+      "description": "Jumlah ulasan produk"
+    },
+    {
+      "index": 28,
+      "name": "stock_quantity",
+      "expected_type": "int",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "99",
+      "description": "Jumlah stok produk"
+    },
+    {
+      "index": 29,
+      "name": "unit_price_usd",
+      "expected_type": "double",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "120.51",
+      "description": "Harga satuan produk dalam USD"
+    },
+    {
+      "index": 30,
+      "name": "quantity",
+      "expected_type": "int",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "3",
+      "description": "Jumlah unit dibeli per catatan transaksi (1–5)"
+    },
+    {
+      "index": 31,
+      "name": "discount_percent",
+      "expected_type": "int",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "10",
+      "description": "Persentase diskon (%)"
+    },
+    {
+      "index": 32,
+      "name": "discount_amount_usd",
+      "expected_type": "double",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "36.15",
+      "description": "Nominal diskon dalam USD"
+    },
+    {
+      "index": 33,
+      "name": "total_price_usd",
+      "expected_type": "double",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "325.38",
+      "description": "Total nilai transaksi setelah diskon (unit_price_usd * quantity - discount_amount_usd)"
+    },
+    {
+      "index": 34,
+      "name": "cost_usd",
+      "expected_type": "double",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "232.14",
+      "description": "Biaya pokok transaksi dalam USD"
+    },
+    {
+      "index": 35,
+      "name": "profit_usd",
+      "expected_type": "double",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "93.24",
+      "description": "Profit terlapor transaksi dalam USD (total_price_usd - cost_usd)"
+    },
+    {
+      "index": 36,
+      "name": "tax_usd",
+      "expected_type": "double",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "28.14",
+      "description": "Pajak transaksi dalam USD"
+    },
+    {
+      "index": 37,
+      "name": "currency",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "USD",
+      "description": "Mata uang transaksi (USD)"
+    },
+    {
+      "index": 38,
+      "name": "payment_method",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "Apple Pay",
+      "description": "Metode pembayaran"
+    },
+    {
+      "index": 39,
+      "name": "payment_status",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "Paid",
+      "description": "Status pembayaran (Paid, Pending, Failed)"
+    },
+    {
+      "index": 40,
+      "name": "installment_plan",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "No",
+      "description": "Indikator cicilan (Yes/No)"
+    },
+    {
+      "index": 41,
+      "name": "shipping_method",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "Economy",
+      "description": "Metode pengiriman"
+    },
+    {
+      "index": 42,
+      "name": "shipping_cost_usd",
+      "expected_type": "double",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "1.97",
+      "description": "Biaya pengiriman dalam USD"
+    },
+    {
+      "index": 43,
+      "name": "delivery_days",
+      "expected_type": "int",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "5",
+      "description": "Durasi pengiriman (hari)"
+    },
+    {
+      "index": 44,
+      "name": "shipping_country",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "Netherlands",
+      "description": "Negara tujuan pengiriman"
+    },
+    {
+      "index": 45,
+      "name": "warehouse_location",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "UK",
+      "description": "Lokasi gudang pengiriman"
+    },
+    {
+      "index": 46,
+      "name": "delivery_status",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "In Transit",
+      "description": "Status pengiriman"
+    },
+    {
+      "index": 47,
+      "name": "rating",
+      "expected_type": "int",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "3",
+      "description": "Rating transaksi (1–5)"
+    },
+    {
+      "index": 48,
+      "name": "review_sentiment",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "Neutral",
+      "description": "Sentimen ulasan (Positive, Neutral, Negative)"
+    },
+    {
+      "index": 49,
+      "name": "customer_feedback",
+      "expected_type": "string",
+      "null_count": 199617,
+      "pii_sensitive": false,
+      "sample_value": "Good value for money",
+      "description": "Teks umpan balik pelanggan (8 template sintetis, bebas PII)"
+    },
+    {
+      "index": 50,
+      "name": "coupon_used",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "Yes",
+      "description": "Indikator penggunaan kupon (Yes/No)"
+    },
+    {
+      "index": 51,
+      "name": "coupon_code",
+      "expected_type": "string",
+      "null_count": 500083,
+      "pii_sensitive": false,
+      "sample_value": "CPN-ZBI",
+      "description": "Kode kupon (null jika tidak memakai kupon)"
+    },
+    {
+      "index": 52,
+      "name": "campaign_source",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "Email",
+      "description": "Sumber kampanye pemasaran"
+    },
+    {
+      "index": 53,
+      "name": "device_type",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "Mobile",
+      "description": "Jenis perangkat (Mobile, Desktop, Tablet)"
+    },
+    {
+      "index": 54,
+      "name": "traffic_source",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "Search",
+      "description": "Sumber trafik"
+    },
+    {
+      "index": 55,
+      "name": "session_duration_minutes",
+      "expected_type": "double",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "52.1",
+      "description": "Durasi sesi belanja (menit)"
+    },
+    {
+      "index": 56,
+      "name": "pages_visited",
+      "expected_type": "int",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "13",
+      "description": "Jumlah halaman dikunjungi"
+    },
+    {
+      "index": 57,
+      "name": "abandoned_cart_before",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "No",
+      "description": "Indikator riwayat abandoned cart (Yes/No)"
+    },
+    {
+      "index": 58,
+      "name": "fraud_risk_score",
+      "expected_type": "double",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "45.3",
+      "description": "Skor risiko penipuan"
+    },
+    {
+      "index": 59,
+      "name": "profit_margin_percent",
+      "expected_type": "double",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "28.66",
+      "description": "Persentase margin profit per baris ((profit_usd / total_price_usd) * 100)"
+    },
+    {
+      "index": 60,
+      "name": "order_priority",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "Medium",
+      "description": "Prioritas pesanan (Low, Medium, High)"
+    },
+    {
+      "index": 61,
+      "name": "support_ticket_created",
+      "expected_type": "string",
+      "null_count": 0,
+      "pii_sensitive": false,
+      "sample_value": "Yes",
+      "description": "Indikator pembuatan tiket dukungan (Yes/No)"
+    }
+  ]
+}

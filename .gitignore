@@ -1,0 +1,28 @@
+# Raw dataset & exported analytics outputs
+data/*
+!data/README.md
+*.csv
+jobs/out_*/
+jobs/out_streaming/
+
+# Local development artifacts, audits, screenshots & academic drafts (kept locally, not published)
+audit/
+audit_v2/
+audit_v3/
+release_ready/
+scripts/capture_screenshots_*.py
+docs/DRAFT_LAPORAN_UAS.md
+docs/PRESENTATION_AND_DEMO_SCRIPT.md
+docs/GITHUB_SETUP_GUIDE.md
+*.pdf
+
+# Python & Jupyter caches / secrets
+*.ipynb_checkpoints
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+*.log
+*.tmp
