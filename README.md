@@ -30,6 +30,7 @@ Pipeline ini dirancang untuk menjawab lima pertanyaan bisnis utama:
 ## 3. Dataset
 
 - **Sumber:** [Kaggle — Global E-Commerce Dataset (+1M Records 2024–2026)](https://www.kaggle.com/datasets/akrambelha/global-e-commerce-dataset-1m-records-20242026)
+- **Lisensi:** Apache 2.0
 - **Panduan Unduh & Penempatan:** Lihat [`data/README.md`](data/README.md) (file mentah tidak disertakan di Git karena berukuran `> 100 MB` dan memuat kolom identitas sintetis).
 - **Volume & Periode:** `1.000.123` baris data (tanpa header), `62` kolom mentah, `410.450.731` bytes (`410,45 MB` desimal / `391,44 MiB` biner), periode `2024-02-03` s.d. `2026-02-02` (`25` bulan kalender).
 - **Kamus Data & Kualitas:** Dokumentasi 62 kolom tersedia pada [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md) dan hasil profiling pada [`docs/data_quality_report.json`](docs/data_quality_report.json).
