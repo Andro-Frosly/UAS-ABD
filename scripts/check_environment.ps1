@@ -5,7 +5,7 @@
 $ErrorActionPreference = "Continue"
 
 $RootDir = Split-Path -Parent $PSScriptRoot
-Push-Location $RootDir
+Set-Location $RootDir
 
 Write-Host "=== [CHECK ENVIRONMENT] UAS-ABD ===" -ForegroundColor Cyan
 $failures = 0
@@ -65,7 +65,6 @@ if ($dockerCmd) {
     }
 }
 
-Pop-Location
 if ($failures -gt 0) {
     Write-Host "Environment check selesai dengan $failures kegagalan." -ForegroundColor Red
     exit 1
