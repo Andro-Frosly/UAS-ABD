@@ -16,6 +16,8 @@ docker compose exec -T spark-master /opt/spark/bin/spark-submit `
     --executor-memory 768m `
     --total-executor-cores 2 `
     --conf spark.jars.ivy=/tmp/.ivy2 `
+    --conf spark.cassandra.connection.timeoutMS=30000 `
+    --conf "spark.driver.extraJavaOptions=-Ddatastax-java-driver.advanced.connection.init-query-timeout=30s" `
     --packages com.datastax.spark:spark-cassandra-connector_2.12:3.5.1 `
     /opt/jobs/save_batch_to_cassandra.py
 if ($LASTEXITCODE -ne 0) { exit 1 }

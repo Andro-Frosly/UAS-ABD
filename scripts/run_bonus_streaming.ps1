@@ -35,5 +35,7 @@ docker compose exec -T spark-master /opt/spark/bin/spark-submit `
     --executor-memory 768m `
     --conf spark.jars.ivy=/tmp/.ivy2 `
     --conf spark.sql.shuffle.partitions=8 `
+    --conf spark.cassandra.connection.timeoutMS=30000 `
+    --conf "spark.driver.extraJavaOptions=-Ddatastax-java-driver.advanced.connection.init-query-timeout=30s" `
     --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.9,com.datastax.spark:spark-cassandra-connector_2.12:3.5.1 `
     /opt/jobs/streaming.py

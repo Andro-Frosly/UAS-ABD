@@ -235,6 +235,24 @@ elif page == "F. Streaming Monitoring":
         c3.metric("Completed Events", f"{int(df_show['completed_events'].sum()):,}")
         c4.metric("Completed Sales (Stream)", f"${df_show['completed_sales_usd'].sum():,.2f}")
         st.caption(f"Sumber Tampilan: {source_label} | Mode Replay Historis Terjadwal (Event-Time Watermark 5m, Tumbling Window 1m)")
-        cat_sum = df_show.groupby("category", as_index=False)[["total_events", "completed_sales_usd"]].sum()
-        st.bar_chart(cat_sum.set_index("category")["total_events"])
+        cat_sum = (
+            df_show.groupby("category", as_index=False)[["completed_sales_usd", "completed_profit_usd"]]
+            .sum()
+            .sort_values("completed_sales_usd", ascending=False)
+        )
+        df_win = df_show.copy()
+        df_win["window_label"] = pd.to_datetime(df_win["window_start"], utc=True).dt.strftime("%H:%M")
+        win_pivot = (
+            df_win.pivot_table(index="window_label", columns="category", values="completed_sales_usd", aggfunc="sum")
+            .sort_index()
+        )
+
+        col1, col2 = st.columns(2)
+        with col1:
+            st.markdown("**1. Completed Sales & Profit Streaming per Kategori (USD)**")
+            st.bar_chart(cat_sum.set_index("category")[["completed_sales_usd", "completed_profit_usd"]])
+        with col2:
+            st.markdown("**2. Tren Completed Sales per Jendela 1 Menit (USD)**")
+            st.line_chart(win_pivot)
+            st.caption("Menampilkan jendela 00:00–00:10 UTC (jendela 00:10 berisi 1 event batas akhir pada kategori Clothing).")
         st.dataframe(df_show, use_container_width=True)
