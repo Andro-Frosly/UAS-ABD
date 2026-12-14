@@ -63,11 +63,16 @@ def main():
     )
     parser.add_argument("--step-ms", type=int, default=5, help="Jeda milidetik antar event pada mode sequential")
     parser.add_argument("--out-file", default=None, help="Jika diisi, tulis JSON Lines ke file alih-alih stdout")
-    parser.add_argument("--throttle-every", type=int, default=0, help="Opsional jeda 0.01s setiap N event")
+    parser.add_argument("--throttle-every", type=int, default=0, help="Opsional jeda berkala setiap N event (untuk simulasi aliran bertahap)")
+    parser.add_argument("--sleep-sec", type=float, default=0.05, help="Durasi jeda dalam detik setiap --throttle-every event (default: 0.05s)")
+    parser.add_argument("--initial-delay", type=float, default=0.0, help="Jeda awal dalam detik sebelum mulai mengirim event (berguna saat menunggu Spark siap)")
     args = parser.parse_args()
 
     if args.limit < 100000:
         print("[WARN] Ketentuan bonus Kafka mensyaratkan minimal 100.000 event.", file=sys.stderr)
+
+    if args.initial_delay > 0:
+        time.sleep(args.initial_delay)
 
     count = 0
     first_ts = None
@@ -84,7 +89,9 @@ def main():
             count += 1
             if args.throttle_every > 0 and count % args.throttle_every == 0:
                 out_handle.flush()
-                time.sleep(0.01)
+                if args.sleep_sec > 0:
+                    time.sleep(args.sleep_sec)
+        out_handle.flush()
     finally:
         if args.out_file:
             out_handle.close()

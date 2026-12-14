@@ -89,6 +89,11 @@ def main():
         default="hdfs://namenode:8020/user/hadoop/checkpoint/streaming_ecommerce",
         help="Path checkpoint HDFS",
     )
+    parser.add_argument(
+        "--trigger-interval",
+        default="2 seconds",
+        help="Interval micro-batch Spark Structured Streaming (contoh: '2 seconds')",
+    )
     args = parser.parse_args()
 
     spark = (
@@ -124,6 +129,7 @@ def main():
 
     query = (
         windowed.writeStream.outputMode("update")
+        .trigger(processingTime=args.trigger_interval)
         .foreachBatch(write_to_cassandra)
         .option("checkpointLocation", args.checkpoint)
         .start()

@@ -65,20 +65,30 @@ class TestSparkLogic(unittest.TestCase):
         row_valid[9] = "Completed"
         row_valid[11] = "CUS-1"
         row_valid[12] = "Alice"
-        row_valid[16] = "Italy"
-        row_valid[23] = "Electronics"
+        row_valid[16] = " Italy "
+        row_valid[23] = " Electronics "
         row_valid[30] = 1
         row_valid[33] = 100.0
         row_valid[34] = 60.0
         row_valid[35] = 40.0
 
+        row_other_customer = list(row_valid)
+        row_other_customer[11] = "CUS-2"
+        row_other_customer[12] = "Bob"
+
         row_invalid_price = list(row_valid)
         row_invalid_price[0] = "ORD-2"
         row_invalid_price[33] = -5.0
 
-        df = self.spark.createDataFrame([tuple(row_valid), tuple(row_invalid_price)], schema=schema)
+        df = self.spark.createDataFrame(
+            [tuple(row_valid), tuple(row_valid), tuple(row_other_customer), tuple(row_invalid_price)],
+            schema=schema,
+        )
         cleaned = analisis_batch.clean_and_protect_data(df)
-        self.assertEqual(cleaned.count(), 1)
+        rows = cleaned.collect()
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]["category"], "Electronics")
+        self.assertEqual(rows[0]["country"], "Italy")
         self.assertNotIn("customer_id", cleaned.columns)
         self.assertNotIn("customer_name", cleaned.columns)
 

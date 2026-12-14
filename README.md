@@ -15,15 +15,19 @@ Proyek ini mengimplementasikan arsitektur pemrosesan terdistribusi dari ingesti 
 
 ---
 
-## 2. Business Objectives
+## 2. Business Objectives & Kerangka Business Intelligence
 
-Pipeline ini dirancang untuk menjawab lima pertanyaan bisnis utama:
+Pipeline ini dirancang mengikuti kerangka **Business Intelligence** (*Data $\rightarrow$ Informasi $\rightarrow$ Pengetahuan $\rightarrow$ Keputusan*, KPI **SMART**, empat tingkatan analitik **Deskriptif, Diagnostik, Prediktif, Preskriptif**, serta arsitektur **ELT Data Lakehouse**):
 
-1. **Q1 — Profitabilitas Kategori:** Kategori produk mana yang menghasilkan profit terlapor (*Reported Profit*) tertinggi pada transaksi berstatus `Completed`?
-2. **Q2 — Performa Pasar Negara:** Negara mana yang mencatat *Completed Sales Value*, pangsa pasar, dan rata-rata nilai transaksi tertinggi dengan tingkat retur dan pembatalan terkendali?
-3. **Q3 — Tren Penjualan Bulanan:** Bagaimana dinamika penjualan bulanan dan pertumbuhan *month-over-month* (`MoM`) sepanjang 2024–2026 dengan memperhitungkan cakupan bulan parsial (`2024-02` & `2026-02`)?
-4. **Q4 — Retur & Pembatalan:** Kategori mana yang memiliki *return rate* dan *cancellation rate* tertinggi serta bagaimana distribusi alasan returnya?
-5. **Q5 — Weighted Profit Margin:** Kategori mana yang menghasilkan *weighted profit margin* terbaik (`SUM(profit) / SUM(sales)`) dibandingkan rata-rata margin sederhana per baris?
+1. **Q1 — Profitabilitas Kategori (`Deskriptif & Diagnostik`):** Kategori produk mana yang menghasilkan profit terlapor (*Reported Profit*) tertinggi pada transaksi `Completed` selama periode Februari 2024–Februari 2026, dan apakah keunggulan tersebut didorong oleh volume transaksi atau rata-rata profit per transaksi?
+2. **Q2 — Performa Pasar Negara (`Deskriptif & Diagnostik`):** Negara mana yang mencatat *Completed Sales Value*, pangsa pasar, dan rata-rata nilai transaksi tertinggi selama Februari 2024–Februari 2026, serta negara mana yang mencatat *return rate* atau *cancellation rate* di atas rata-rata pasar (`9,99%` retur; `5,02%` batal)?
+3. **Q3 — Tren Penjualan Bulanan & Peramalan (`Deskriptif, Diagnostik & Prediktif`):** Bagaimana dinamika penjualan bulanan dan pertumbuhan *month-over-month* (`MoM`) sepanjang 2024–2026, faktor kalender apa yang memengaruhi bulan Februari 2025 serta bulan parsial (`2024-02` & `2026-02`), dan **berapa proyeksi penjualan penuh 3 bulan ke depan (`2026-02` s.d. `2026-04`) menggunakan regresi *daily run rate* terkalibrasi hari kalender**?
+4. **Q4 — Retur, Pembatalan & Optimasi Intervensi (`Deskriptif, Diagnostik & Preskriptif`):** Kategori mana yang memiliki *return rate* dan *cancellation rate* melebihi rata-rata keseluruhan (`9,99%` retur; `5,02%` batal), alasan retur apa yang dominan, dan **bagaimana alokasi optimal kuota intervensi QC/pemenuhan pesanan (`15.000` kasus, maks `30%` per kategori) agar penyelamatan profit maksimal**?
+5. **Q5 — Weighted Profit Margin (`Deskriptif & Diagnostik`):** Kategori mana yang menghasilkan *weighted profit margin* (`SUM(profit) / SUM(sales)`) terbaik selama 2024–2026, dan mengapa nilainya konsisten lebih tinggi daripada rata-rata margin sederhana per baris?
+6. **Q6 — Pemantauan Streaming Real-Time (`Jalur Bonus Kafka–Spark Streaming–Cassandra`):** Bagaimana performa *completed sales* dan *profit* per kategori serta stabilitas tren penjualan per jendela 1 menit pada aliran `120.000` *event* Kafka–Cassandra, dan kategori mana yang mencatat *return rate* melampaui baseline `9,99%`?
+
+- **Cakupan Empat Tingkatan Analitik tanpa Menambah Jumlah Pertanyaan:** **Deskriptif & Diagnostik** (**Q1–Q6**), **Prediktif** (**Q3**: *forecasting* + backtest `MAPE`/`MAE` pada `jobs/bi_analytics.py`), dan **Preskriptif** (**Q4**: model optimasi alokasi intervensi berbasis kendala kapasitas & batas penurunan kategori vs *uniform baseline*).
+- **Pola ELT & Model Dimensional Konseptual:** Data mentah CSV (`62` kolom) dimuat terlebih dahulu ke **HDFS Data Lake** (`/user/hadoop/raw/`, *schema-on-read*), lalu ditransformasi oleh **Apache Spark** menjadi lapisan *curated* Parquet (`/user/hadoop/clean/data_bersih`, terpartisi `order_year`) dan **8 output analitik / Data Mart** (`/user/hadoop/output/*` serta tabel `batch_*` Cassandra). Secara konseptual, skema dapat dipetakan menjadi **Star Schema** (`fakta_transaksi` + dimensi `dim_waktu`, `dim_produk`, `dim_geografi`, `dim_status`, dan `dim_pelanggan` non-PII) dengan operasi OLAP **Roll-up** (harian $\rightarrow$ bulanan), **Drill-down** (total $\rightarrow$ kategori/negara/alasan retur), **Slice** (`order_status='Completed'`, `order_year`), **Dice**, dan **Pivot** (tren jendela waktu $\times$ kategori di dashboard).
 
 ---
 
@@ -216,7 +220,7 @@ Perintah `export_results.ps1` menuliskan `out_ringkasan_eksekutif`, `out_kategor
    ```
    Akses `http://localhost:8501` untuk melihat 6 halaman (`A. Executive Overview` s.d. `F. Streaming Monitoring`).
    - Halaman `A`–`E` membaca langsung 8 output CSV Spark (`jobs/out_*`).
-   - Halaman `F. Streaming Monitoring` memeriksa port `127.0.0.1:9042` untuk membaca tabel `uas_ecommerce.streaming_category_per_minute` secara langsung ketika Cassandra aktif; apabila layanan bonus sedang berhenti, dashboard menampilkan status offline secara eksplisit (atau membaca snapshot CSV lokal di `jobs/out_streaming/` jika diekspor) tanpa membuat KPI dummy.
+   - Halaman `F. Streaming Monitoring` dilengkapi **auto-refresh real-time** (`@st.fragment(run_every=...)`, default setiap `5` detik) dan memeriksa port `127.0.0.1:9042` untuk membaca tabel `uas_ecommerce.streaming_category_per_minute` secara langsung ketika Cassandra aktif; apabila layanan bonus sedang berhenti, dashboard menampilkan status offline secara eksplisit (atau membaca snapshot CSV lokal di `jobs/out_streaming/` jika diekspor) tanpa membuat KPI dummy.
 
 ---
 
@@ -237,9 +241,12 @@ powershell -ExecutionPolicy Bypass -File .\scripts\run_bonus_cassandra.ps1
 
 # 2. Bonus Kafka + Structured Streaming: replay 120.000 event JSON Lines -> Cassandra
 powershell -ExecutionPolicy Bypass -File .\scripts\run_bonus_streaming.ps1 -EventLimit 120000
+
+# Atau mode LiveDemo (reset state 0 -> 120.000 secara bertahap agar grafik real-time bertambah langsung):
+powershell -ExecutionPolicy Bypass -File .\scripts\run_bonus_streaming.ps1 -LiveDemo
 ```
 
-- **Catatan Replay:** `jobs/kafka_producer.py` melakukan *historical sequential replay* dengan timestamp ter-simulasi (interval 5 ms) dan bebas PII agar tumbling window 1 menit serta watermark 5 menit terpicu secara konsisten.
+- **Catatan Replay & Trigger:** `jobs/kafka_producer.py` melakukan *historical sequential replay* dengan timestamp ter-simulasi (interval 5 ms) dan bebas PII agar tumbling window 1 menit serta watermark 5 menit terpicu secara konsisten. Pada mode `-LiveDemo`, producer mengirim `120.000` event secara bertahap (`--throttle-every 5000 --sleep-sec 0.6`) sementara `jobs/streaming.py` memproses micro-batch setiap `2 seconds` (`--trigger-interval`).
 
 ### Safe Shutdown & Pemulihan Klaster
 

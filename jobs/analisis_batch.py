@@ -93,14 +93,20 @@ PII_COLUMNS = ["customer_id", "customer_name"]
 
 def clean_and_protect_data(raw_df):
     """Membersihkan dataset, memvalidasi tipe/aturan bisnis, dan menghapus PII."""
-    # Hapus pengenal langsung pelanggan sebelum penyimpanan ke lapisan clean
-    no_pii_df = raw_df.drop(*PII_COLUMNS)
+    # 1. Deduplikasi baris identik penuh SEBELUM menghapus PII agar transaksi berbeda pelanggan tidak ikut terbuang
+    #    (tidak memakai dropDuplicates(['order_id']) karena ada 8.140 ID collision sah)
+    dedup_df = raw_df.dropDuplicates()
 
-    # Deduplikasi baris identik penuh (tidak dropDuplicates(['order_id']) karena ada 8.140 ID collision sah)
-    dedup_df = no_pii_df.dropDuplicates()
+    # 2. Hapus pengenal langsung pelanggan sebelum penyimpanan ke lapisan clean
+    no_pii_df = dedup_df.drop(*PII_COLUMNS)
+
+    # 3. Normalisasi spasi pada dimensi kategorikal utama
+    normalized_df = no_pii_df
+    for text_col in ("category", "country", "order_status", "return_reason"):
+        normalized_df = normalized_df.withColumn(text_col, F.trim(F.col(text_col)))
 
     cleaned_df = (
-        dedup_df.withColumn("order_timestamp", F.to_timestamp(F.col("order_date")))
+        normalized_df.withColumn("order_timestamp", F.to_timestamp(F.col("order_date")))
         .withColumn("order_date_only", F.to_date(F.col("order_timestamp")))
         .withColumn("year_month", F.date_format(F.col("order_timestamp"), "yyyy-MM"))
         .dropna(

@@ -15,6 +15,9 @@ docs/DRAFT_LAPORAN_UAS.md
 docs/PRESENTATION_AND_DEMO_SCRIPT.md
 docs/GITHUB_SETUP_GUIDE.md
 *.pdf
+*.docx
+screenshots.zip
+.vscode/
 
 # Python & Jupyter caches / secrets
 *.ipynb_checkpoints
